@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.screenbridge.shared.common.ScreenBridgeConstants
+import com.screenbridge.shared.models.AdvertisingState
 import com.screenbridge.shared.ui.components.ScreenBridgeLogo
 import com.screenbridge.shared.ui.theme.ScreenBridgeColors
 
@@ -137,7 +138,17 @@ fun TvReceiverScreen(
                         TvInfoRow(label = "Device Name", value = uiState.deviceName)
                         TvInfoRow(
                             label = "Local IP Address",
-                            value = uiState.localIpAddress ?: "Not connected to Wi-Fi"
+                            value = uiState.localIpAddress?.let { "$it:${uiState.port}" }
+                                ?: "Not connected to Wi-Fi"
+                        )
+                        TvInfoRow(
+                            label = "Discovery Status",
+                            value = when (val adv = uiState.advertisingState) {
+                                is AdvertisingState.Active -> "Visible as ${adv.serviceName}"
+                                is AdvertisingState.Starting -> "Registering on local Wi-Fi..."
+                                is AdvertisingState.Error -> "Error: ${adv.message}"
+                                AdvertisingState.Idle -> "Stopped"
+                            }
                         )
                         TvInfoRow(
                             label = "Connected Phone",
@@ -187,7 +198,7 @@ fun TvReceiverScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Phase 1 setup ready • Discovery & signaling begin in Phase 2–3.",
+                                text = "Advertising ${ScreenBridgeConstants.NSD_SERVICE_TYPE} • Signaling starts in Phase 3.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = ScreenBridgeColors.TextSecondary
                             )

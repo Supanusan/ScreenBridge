@@ -2,8 +2,8 @@
 
 **ScreenBridge** is a local Wi-Fi Android phone-to-Google TV screen mirroring system built with Kotlin, Jetpack Compose, MVVM, Android NSD/mDNS, WebSocket signaling, and WebRTC.
 
-> **Current status:** Phase 1 – Project Setup (Complete)  
-> Both **ScreenBridge Mobile** and **ScreenBridge TV** build cleanly with `minSdk = 24` (Android 7.0 Nougat) and `targetSdk = 35` (Android 15). Discovery, signaling, WebRTC streaming, and MediaProjection capture will be added incrementally in Phases 2–5.
+> **Current status:** Phase 2 – TV Discovery (Complete)  
+> Both **ScreenBridge Mobile** and **ScreenBridge TV** build cleanly with `minSdk = 24` (Android 7.0 Nougat) and `targetSdk = 35` (Android 15). Local NSD/mDNS discovery (`_screenbridge._tcp.`) and manual IP fallback are implemented. WebSocket signaling, WebRTC streaming, and MediaProjection capture will be added in Phases 3–5.
 
 ## Applications
 
@@ -56,13 +56,14 @@ ScreenBridge/
 └── README.md
 ```
 
-## Permissions (Phase 1)
+## Permissions (Phase 2)
 
 | Module | Permission | Purpose |
 |---|---|---|
 | `:mobile`, `:tv` | `INTERNET` | Local Wi-Fi networking for signaling and WebRTC |
-| `:mobile`, `:tv` | `ACCESS_NETWORK_STATE` | Detecting network connectivity state |
+| `:mobile`, `:tv` | `ACCESS_NETWORK_STATE` | Detecting network connectivity and Wi-Fi changes |
 | `:mobile`, `:tv` | `ACCESS_WIFI_STATE` | Local Wi-Fi state checks |
+| `:mobile`, `:tv` | `CHANGE_WIFI_MULTICAST_STATE` | Acquiring a `MulticastLock` during NSD/mDNS discovery and advertising |
 
 Additional permissions (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PROJECTION`, `POST_NOTIFICATIONS`) will be added in Phase 5 when screen capture is implemented.
 
@@ -82,7 +83,7 @@ Output APKs:
 ## Development Roadmap
 
 - [x] **Phase 1:** Project setup, Gradle configuration, manifests, basic mobile & TV launch screens
-- [ ] **Phase 2:** TV discovery (NSD / mDNS advertising & discovery + manual IP fallback)
+- [x] **Phase 2:** TV discovery (NSD / mDNS advertising & discovery + manual IP fallback)
 - [ ] **Phase 3:** WebSocket signaling server (TV), client (mobile), and pairing
 - [ ] **Phase 4:** WebRTC PeerConnection (SDP/ICE exchange + video test stream)
 - [ ] **Phase 5:** MediaProjection screen capture & foreground service
