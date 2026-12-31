@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Dark indigo rounded background -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M24,0 L84,0 Q108,0 108,24 L108,84 Q108,108 84,108 L24,108 Q0,108 0,84 L0,24 Q0,0 24,0 Z" />
+
+    <!-- TV frame (back/right) -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="4"
+        android:pathData="M42,26 L82,26 Q88,26 88,32 L88,66 Q88,72 82,72 L42,72 Q36,72 36,66 L36,32 Q36,26 42,26 Z" />
+
+    <!-- TV stand -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M54,80 L70,80 M62,72 L62,80" />
+
+    <!-- Phone frame (front/left) -->
+    <path
+        android:fillColor="#0B1120"
+        android:strokeColor="#7DD3FC"
+        android:strokeWidth="4"
+        android:pathData="M24,42 L44,42 Q49,42 49,47 L49,81 Q49,86 44,86 L24,86 Q19,86 19,81 L19,47 Q19,42 24,42 Z" />
+
+    <!-- Phone screen accent bar -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M25,52 L43,52 L43,72 L25,72 Z" />
+
+    <!-- Bridge arc connecting phone to TV -->
+    <path
+        android:strokeColor="#22C55E"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M55,46 Q62,38 71,46" />
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M58,53 Q62,48 67,53" />
+</vector>

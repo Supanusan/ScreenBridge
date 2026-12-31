@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M0,0 L320,0 L320,180 L0,180 Z" />
+
+    <!-- Subtle accent bar -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M0,172 L320,172 L320,180 L0,180 Z" />
+
+    <!-- TV frame -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="5"
+        android:pathData="M132,38 L224,38 Q232,38 232,46 L232,108 Q232,116 224,116 L132,116 Q124,116 124,108 L124,46 Q124,38 132,38 Z" />
+
+    <!-- TV stand -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M158,128 L198,128 M178,116 L178,128" />
+
+    <!-- Phone frame -->
+    <path
+        android:fillColor="#0B1120"
+        android:strokeColor="#7DD3FC"
+        android:strokeWidth="5"
+        android:pathData="M96,64 L132,64 Q138,64 138,70 L138,132 Q138,138 132,138 L96,138 Q90,138 90,132 L90,70 Q90,64 96,64 Z" />
+
+    <!-- Phone screen -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M98,76 L130,76 L130,118 L98,118 Z" />
+
+    <!-- Bridge signal arcs -->
+    <path
+        android:strokeColor="#22C55E"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M162,74 Q178,56 196,74" />
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M169,86 Q178,74 189,86" />
+</vector>
